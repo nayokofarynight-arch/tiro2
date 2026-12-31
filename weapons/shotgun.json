@@ -1,0 +1,24 @@
+{
+    "name": "S. SHOTGUN",
+    "weapon_sprite": "res://sprites/weapons/Pistola.png",
+    "weapon_offset": [160, -30],
+    "bullet_sprite": "res://sprites/bullets/shotgun_shell.png",
+    "bullet_size": [8, 8],
+    "bullet_offset": [280, -60],
+    "y_flip_compensation": 290.0,
+    "fire_rate": 0.7,
+    "bullet_speed": 750.0,
+    "spread": 0.5,
+    "burst_count": 8,
+    "bullet_type": "shotgun_shell",
+    "bullet_script": "res://scripts/Bullet.gd",
+    "initial_ammo": 20,
+    "arm_pose": {
+        "f_up_offset": 0,      
+        "f_low_offset": 0,    
+        "b_up_offset": 0,      
+        "b_low_offset": 0,    
+        "hand_pos": [0, -10],      
+        "head_rotation_mult": 0
+    }
+}

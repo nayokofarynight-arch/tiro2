@@ -1,0 +1,12 @@
+{
+    "name": "SUPER SHOTGUN",
+    "fire_rate": 1.1,
+    "bullet_speed": 900.0,
+    "spread": 0.7,
+    "burst_count": 20,
+    "ammo_per_shot": 2,
+    "color": "5D4037",
+    "bullet_type": "shells",
+    "bullet_script": "res://scripts/Bullet.gd",
+    "initial_ammo": 10
+}

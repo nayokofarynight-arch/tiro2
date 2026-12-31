@@ -1,0 +1,105 @@
+extends CharacterBody2D
+
+const SPEED = 400.0
+const JUMP_VELOCITY = -600.0
+var gravity = 1600.0
+
+var inventory = [] 
+var ammo_pools = {} 
+var current_slot = 0
+
+var gun_pivot: Node2D
+var weapon_node: Node2D
+
+# Variáveis para novas mecânicas
+var charge_time = 0.0
+
+func _ready():
+	# Sua colisão original
+	var col = CollisionShape2D.new()
+	col.shape = RectangleShape2D.new()
+	col.shape.size = Vector2(30, 50)
+	col.position.y = -25
+	add_child(col)
+	
+	gun_pivot = Node2D.new()
+	gun_pivot.position.y = -30
+	add_child(gun_pivot)
+	
+	weapon_node = Node2D.new()
+	weapon_node.set_script(load("res://scripts/Weapon.gd"))
+	weapon_node.position.x = 20
+	gun_pivot.add_child(weapon_node)
+
+func receive_weapon_data(data: Dictionary):
+	if inventory.size() >= 9: return
+	inventory.append(data)
+	var b_type = data["bullet_type"]
+	if not ammo_pools.has(b_type):
+		ammo_pools[b_type] = data.get("initial_ammo", 0)
+	elif data["initial_ammo"] > 0:
+		ammo_pools[b_type] += data["initial_ammo"]
+	
+	if inventory.size() == 1:
+		switch_weapon(0)
+
+func switch_weapon(index: int):
+	if index >= 0 and index < inventory.size():
+		current_slot = index
+		weapon_node.setup(inventory[index], self)
+		charge_time = 0.0 # Reseta carga ao trocar de arma
+		print("Arma Selecionada: ", inventory[index]["name"])
+
+# LOGICA DE TROCA DE ARMA (Teclas 1-9)
+func _input(event):
+	if event is InputEventKey and event.pressed:
+		if event.keycode >= KEY_1 and event.keycode <= KEY_9:
+			var index = event.keycode - KEY_1
+			switch_weapon(index)
+
+func _physics_process(delta):
+	# Movimento básico
+	if not is_on_floor(): velocity.y += gravity * delta
+	if Input.is_action_just_pressed("jump") and is_on_floor(): velocity.y = JUMP_VELOCITY
+	
+	var dir_axis = Input.get_axis("move_left", "move_right")
+	velocity.x = dir_axis * SPEED if dir_axis else move_toward(velocity.x, 0, SPEED)
+	
+	move_and_slide()
+	gun_pivot.look_at(get_global_mouse_position())
+	
+	# LOGICA DE TIRO
+	var shoot_dir = (get_global_mouse_position() - weapon_node.global_position).normalized()
+	
+	if Input.is_action_pressed("shoot"):
+		# 1. Se for arma de fluxo (Metralhadora/Lança-chamas)
+		if weapon_node.weapon_data.get("fire_mode") == "stream":
+			weapon_node.shoot(shoot_dir)
+		
+		# 2. Se for arma de carga (Proto-Cannon)
+		if weapon_node.weapon_data.get("can_charge", false):
+			charge_time += delta
+			
+		# 3. Recuo (Chaingun empurra o player)
+		if weapon_node.weapon_data.get("has_knockback", false):
+			velocity -= shoot_dir * weapon_node.weapon_data.get("knockback_force", 25.0)
+
+	# Ao soltar o botão de tiro
+	if Input.is_action_just_released("shoot"):
+		if weapon_node.weapon_data.get("can_charge", false) and charge_time >= 1.0:
+			weapon_node.shoot(shoot_dir, true) # Tiro Carregado
+		elif weapon_node.weapon_data.get("fire_mode") != "stream":
+			weapon_node.shoot(shoot_dir, false) # Tiro Normal (Semi-auto)
+		
+		charge_time = 0.0
+	
+	queue_redraw()
+
+func _draw():
+	# Desenha o player (Retângulo Azul)
+	draw_rect(Rect2(-15, -50, 30, 50), Color.CORNFLOWER_BLUE)
+	
+	# Visualizador da Barra de Carga (estilo Mega Man)
+	if charge_time > 0.2:
+		var fill = min(charge_time, 1.0) * 30
+		draw_rect(Rect2(-15, -60, fill, 4), Color.CYAN)

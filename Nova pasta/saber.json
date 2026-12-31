@@ -1,0 +1,14 @@
+{
+    "name": "Z-SABER",
+    "fire_mode": "semi",
+    "can_charge": true,
+    "fire_rate": 0.3,
+    "bullet_speed": 100.0,
+    "spread": 0.0,
+    "burst_count": 1,
+    "color": "00FF66",
+    "bullet_type": "melee",
+    "bullet_script": "res://scripts/SaberSlash.gd",
+    "charge_bullet_script": "res://scripts/SaberWave.gd",
+    "initial_ammo": -1
+}

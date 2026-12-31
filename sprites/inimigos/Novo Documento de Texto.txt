@@ -1,0 +1,24 @@
+func setup_skeleton():
+	for child in get_children():
+		if child.name == "MainScaleNode" or child.name == "Main":
+			child.queue_free()
+
+	var main = Node2D.new(); main.name = "MainScaleNode"
+	main.scale = Vector2(0.3, 0.3)
+	add_child(main)
+
+	var hips = Node2D.new(); hips.name = "Hips"
+	hips.position.y = -475
+	main.add_child(hips)
+
+	# Part Creation
+	parts["leg_b_up"] = create_part("LegBUp", hips, "res://sprites/player/coxa.png", Vector2(0, 80), Vector2(0, 60), -2)
+	parts["leg_b_low"] = create_part("LegBLow", parts["leg_b_up"], "res://sprites/player/canela.png", Vector2(10, 173), Vector2(0, 107), -2)
+	parts["torso"] = create_part("Torso", hips, "res://sprites/player/torso.png", Vector2(0, 0), Vector2(0, -50), 0)
+	parts["head"] = create_part("Head", parts["torso"], "res://sprites/player/cabeca.png", Vector2(-10, -200), Vector2(-14, -54), 1)
+	parts["arm_b_up"] = create_part("ArmBUp", parts["torso"], "res://sprites/player/biceps.png", Vector2(-20, -140), Vector2(30, 0), -3)
+	parts["arm_b_low"] = create_part("ArmBLow", parts["arm_b_up"], "res://sprites/player/antebreco.png", Vector2(80, 0), Vector2(60, 0), -3)
+	parts["leg_f_up"] = create_part("LegFUp", hips, "res://sprites/player/coxa.png", Vector2(0, 80), Vector2(0, 60), 2)
+	parts["leg_f_low"] = create_part("LegFLow", parts["leg_f_up"], "res://sprites/player/canela.png", Vector2(10, 173), Vector2(0, 107), 2)
+	parts["arm_f_up"] = create_part("ArmFUp", parts["torso"], "res://sprites/player/biceps.png", Vector2(-20, -140), Vector2(30, 0), 3)
+	parts["arm_f_low"] = create_part("ArmFLow", parts["arm_f_up"], "res://sprites/player/antebreco.png", Vector2(80, 0), Vector2(60, 0), 5)

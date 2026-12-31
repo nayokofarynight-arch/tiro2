@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=7 format=3 uid="uid://cle3plsp2cgrj"]
+
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="1_tr4dt"]
+[ext_resource type="Script" path="res://scripts/arm_pose_data.gd" id="1_wn2t4"]
+[ext_resource type="Script" path="res://scripts/Bullet.gd" id="2_stroj"]
+[ext_resource type="Texture2D" uid="uid://blai1fo7mruak" path="res://sprites/bullets/yellow_bullet.png" id="3_406un"]
+[ext_resource type="Texture2D" uid="uid://bu8obvhxhelfk" path="res://sprites/weapons/sshotgun.png" id="5_s7oyk"]
+
+[sub_resource type="Resource" id="Resource_6dapg"]
+script = ExtResource("1_wn2t4")
+f_up_offset = 0.0
+f_low_offset = 0.0
+b_up_offset = 0.0
+b_low_offset = 0.0
+hand_pos = Vector2(0, -10)
+head_rotation_mult = 0.0
+
+[resource]
+script = ExtResource("1_tr4dt")
+name = "S. SHOTGUN"
+weapon_sprite = ExtResource("5_s7oyk")
+weapon_offset = Vector2(230, -30)
+bullet_sprite = ExtResource("3_406un")
+bullet_size = Vector2(8, 8)
+bullet_offset = Vector2(392, -70)
+sprite_scale = 1.0
+y_flip_compensation = 1.0
+color = ""
+bullet_type = "shell"
+bullet_script = ExtResource("2_stroj")
+bullet_speed = 750.0
+fire_rate = 0.7
+fire_mode = "semi"
+burst_count = 8
+charge_burst = 1
+can_charge = false
+spread = 0.5
+pick_up_ammo = 20
+dual_wield = false
+initial_weapon = false
+arm_pose = SubResource("Resource_6dapg")

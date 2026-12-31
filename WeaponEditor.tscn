@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3 uid="uid://10q4lsc5yfly"]
+
+[ext_resource type="Script" path="res://scripts/weapon_editor.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://ch03hqenrshvs" path="res://weapons/MachineGun.tres" id="3_2y4ld"]
+[ext_resource type="PackedScene" uid="uid://ojolcdbo0imd" path="res://cenas/player.tscn" id="3_lstgf"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_script")
+player_scene = ExtResource("3_lstgf")
+weapon_data = ExtResource("3_2y4ld")

@@ -1,0 +1,623 @@
+[gd_scene load_steps=19 format=3 uid="uid://ojolcdbo0imd"]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_xly1f"]
+[ext_resource type="Texture2D" uid="uid://dahbk41tu28ah" path="res://sprites/player/torso.png" id="1_ybnc1"]
+[ext_resource type="Texture2D" uid="uid://brc8p05ihea5s" path="res://sprites/player/coxa.png" id="2_0j28y"]
+[ext_resource type="Texture2D" uid="uid://c4ydm3qfuocuj" path="res://sprites/player/canela.png" id="3_8ijcf"]
+[ext_resource type="Texture2D" uid="uid://bvunsuylkuii2" path="res://sprites/player/cabeca.png" id="4_5on67"]
+[ext_resource type="Texture2D" uid="uid://g74b1msccaqp" path="res://sprites/player/biceps.png" id="5_uoj3t"]
+[ext_resource type="Texture2D" uid="uid://dlmguya2ssait" path="res://sprites/player/Melhorar Sprites.png" id="6_3nu5d"]
+[ext_resource type="Texture2D" uid="uid://hq35ct7r23lj" path="res://sprites/player/antebreco.png" id="6_et6oo"]
+
+[sub_resource type="Animation" id="Animation_a08gw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("torso/head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="anim_crouch"]
+resource_name = "crouch"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.2, 1.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.2, 1.2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainScaleNode/Skeleton2D/torso:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 30]
+}
+
+[sub_resource type="Animation" id="anim_fall"]
+resource_name = "fall"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.2, -0.5, 0.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.2, 0.5, -0.2]
+}
+
+[sub_resource type="Animation" id="anim_jump"]
+resource_name = "jump"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainScaleNode/Skeleton2D/torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.2, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.2, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up/leg_f_low:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.5, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -1.2, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up/leg_b_low:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.5, 0.0]
+}
+
+[sub_resource type="Animation" id="anim_lying"]
+resource_name = "lying_down"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainScaleNode/Skeleton2D/torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.57]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="anim_ninja_jump"]
+resource_name = "ninja_ball"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainScaleNode/Skeleton2D/torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 12.56]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainScaleNode/Skeleton2D/torso/head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.5]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up/leg_f_low:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.5]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.5]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up/leg_b_low:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.5]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MainScaleNode/Skeleton2D/torso/shoulder_f:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.2]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MainScaleNode/Skeleton2D/torso/shoulder_b:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.2]
+}
+
+[sub_resource type="Animation" id="anim_roll"]
+resource_name = "rolling"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainScaleNode/Skeleton2D/torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 6.28]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 0.5]
+}
+
+[sub_resource type="Animation" id="anim_run_gun"]
+resource_name = "run_gun"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainScaleNode/Skeleton2D/torso:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5, 0.5, 0.5),
+"update": 0,
+"values": [0.08, -0.03, -0.08, 0.03, 0.08]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainScaleNode/Skeleton2D/torso:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(0.8, 0.8, 0.8, 0.8, 0.8),
+"update": 0,
+"values": [0, 8, 2, 9, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(0.4, 0.6, 0.4, 0.6, 0.4),
+"update": 0,
+"values": [0.75, -0.85, -0.4, 0.9, 0.75]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_f_up/leg_f_low:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5, 0.5, 0.5),
+"update": 0,
+"values": [0.65, 1.1, 0.4, 0.9, 0.65]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(0.4, 0.6, 0.4, 0.6, 0.4),
+"update": 0,
+"values": [-0.65, 0.85, 0.9, -0.75, -0.65]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MainScaleNode/Skeleton2D/torso/leg_b_up/leg_b_low:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5, 0.5, 0.5),
+"update": 0,
+"values": [0.7, 0.3, 1.05, 0.55, 0.7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gfqsl"]
+_data = {
+"RESET": SubResource("Animation_a08gw"),
+"crouch": SubResource("anim_crouch"),
+"fall": SubResource("anim_fall"),
+"jump": SubResource("anim_jump"),
+"lying_down": SubResource("anim_lying"),
+"ninja_jump": SubResource("anim_ninja_jump"),
+"rolling": SubResource("anim_roll"),
+"run": SubResource("anim_run_gun")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q7iw3"]
+size = Vector2(44, 244)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_xly1f")
+camera_zoom = Vector2(1, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_gfqsl")
+}
+autoplay = "new_animation"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, 22)
+shape = SubResource("RectangleShape2D_q7iw3")
+
+[node name="MainScaleNode" type="Node2D" parent="."]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="MainScaleNode"]
+scale = Vector2(0.3, 0.3)
+
+[node name="torso" type="Bone2D" parent="MainScaleNode/Skeleton2D"]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso"]
+position = Vector2(0, -50)
+texture = ExtResource("1_ybnc1")
+
+[node name="leg_f_up" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso"]
+position = Vector2(3, 80)
+rotation = 0.0421026
+scale = Vector2(0.999996, 0.999996)
+rest = Transform2D(0.999114, 0.0420902, -0.0420902, 0.999114, 3, 80)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/leg_f_up"]
+z_index = 2
+position = Vector2(0, 60)
+texture = ExtResource("2_0j28y")
+
+[node name="Area2D" type="Area2D" parent="MainScaleNode/Skeleton2D/torso/leg_f_up"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/leg_f_up/Area2D"]
+position = Vector2(0, 60)
+polygon = PackedVector2Array(-37, -51.5, 5, -51.5, 5, -36.5, 16, -36.5, 16, -27.5, 56, -27.5, 56, -0.5, 48, -0.5, 48, 28.5, 49, 28.5, 49, 31.5, 48, 31.5, 48, 32.5, 42, 32.5, 42, 66.5, 35, 66.5, 35, 67.5, 36, 67.5, 36, 71.5, 35, 71.5, 35, 86.5, -51, 86.5, -51, 59.5, -57, 59.5, -57, 54.5, -63, 54.5, -63, 38.5, -57, 38.5, -57, 19.5, -63, 19.5, -63, 4.5, -57, 4.5, -57, -9.5, -63, -9.5, -63, -10.5, -64, -10.5, -64, -58.5, -37, -58.5)
+
+[node name="leg_f_low" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso/leg_f_up"]
+position = Vector2(10, 170)
+rest = Transform2D(1, 0, 0, 1, 10, 170)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/leg_f_up/leg_f_low"]
+z_index = 2
+position = Vector2(0, 107)
+texture = ExtResource("3_8ijcf")
+
+[node name="Area2D" type="Area2D" parent="MainScaleNode/Skeleton2D/torso/leg_f_up/leg_f_low"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/leg_f_up/leg_f_low/Area2D"]
+position = Vector2(0, 107)
+polygon = PackedVector2Array(0, -130.5, 1, -130.5, 1, -129.5, 3, -129.5, 3, -128.5, 5, -128.5, 5, -127.5, 7, -127.5, 7, -126.5, 8, -126.5, 8, -125.5, 9, -125.5, 9, -124.5, 11, -124.5, 11, -123.5, 12, -123.5, 12, -122.5, 14, -122.5, 14, -121.5, 15, -121.5, 15, -120.5, 17, -120.5, 17, -119.5, 18, -119.5, 18, -118.5, 19, -118.5, 19, -117.5, 20, -117.5, 20, -116.5, 21, -116.5, 21, -115.5, 22, -115.5, 22, -114.5, 23, -114.5, 23, -113.5, 24, -113.5, 24, -112.5, 25, -112.5, 25, -111.5, 26, -111.5, 26, -109.5, 27, -109.5, 27, -106.5, 28, -106.5, 28, -104.5, 29, -104.5, 29, -103.5, 30, -103.5, 30, -99.5, 29, -99.5, 29, -98.5, 28, -98.5, 28, -97.5, 29, -97.5, 29, -91.5, 28, -91.5, 28, -90.5, 27, -90.5, 27, -85.5, 26, -85.5, 26, -83.5, 25, -83.5, 25, -80.5, 24, -80.5, 24, -79.5, 23, -79.5, 23, -78.5, 22, -78.5, 22, -77.5, 21, -77.5, 21, -73.5, 27, -73.5, 27, -40.5, 20, -40.5, 20, -26.5, 14, -26.5, 14, -19.5, 13, -19.5, 13, -18.5, 7, -18.5, 7, -6.5, 12, -6.5, 12, 14.5, 11, 14.5, 11, 39.5, 10, 39.5, 10, 71.5, 16, 71.5, 16, 77.5, 25, 77.5, 25, 83.5, 30, 83.5, 30, 90.5, 35, 90.5, 35, 77.5, 38, 77.5, 38, 76.5, 39, 76.5, 39, 77.5, 43, 77.5, 43, 90.5, 54, 90.5, 54, 83.5, 63, 83.5, 63, 95.5, 64, 95.5, 64, 96.5, 68, 96.5, 68, 103.5, 73, 103.5, 73, 106.5, 74, 106.5, 74, 111.5, 78, 111.5, 78, 126.5, 68, 126.5, 68, 128.5, 67, 128.5, 67, 131.5, 0, 131.5, 0, 130.5, -1, 130.5, -1, 125.5, -10, 125.5, -10, 130.5, -11, 130.5, -11, 131.5, -33, 131.5, -33, 125.5, -41, 125.5, -41, 130.5, -42, 130.5, -42, 131.5, -65, 131.5, -65, 110.5, -60, 110.5, -60, 78.5, -55, 78.5, -55, 64.5, -56, 64.5, -56, 63.5, -59, 63.5, -59, 54.5, -65, 54.5, -65, 36.5, -59, 36.5, -59, 22.5, -67, 22.5, -67, -10.5, -72, -10.5, -72, -15.5, -71, -15.5, -71, -16.5, -72, -16.5, -72, -18.5, -77, -18.5, -77, -19.5, -78, -19.5, -78, -39.5, -77, -39.5, -77, -40.5, -71, -40.5, -71, -54.5, -70, -54.5, -70, -53.5, -69, -53.5, -69, -54.5, -65, -54.5, -65, -80.5, -59, -80.5, -59, -102.5, -58, -102.5, -58, -106.5, -57, -106.5, -57, -112.5, -56, -112.5, -56, -115.5, -55, -115.5, -55, -116.5, -54, -116.5, -54, -118.5, -53, -118.5, -53, -120.5, -52, -120.5, -52, -121.5, -51, -121.5, -51, -122.5, -50, -122.5, -50, -123.5, -49, -123.5, -49, -124.5, -48, -124.5, -48, -125.5, -47, -125.5, -47, -126.5, -46, -126.5, -46, -127.5, -44, -127.5, -44, -129.5, -43, -129.5, -43, -130.5, -36, -130.5, -36, -131.5, 0, -131.5)
+
+[node name="leg_b_up" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso"]
+position = Vector2(-3, 80)
+rotation = 0.0169705
+scale = Vector2(0.999996, 0.999996)
+rest = Transform2D(0.999856, 0.0169697, -0.0169697, 0.999856, -3, 80)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/leg_b_up"]
+z_index = 2
+position = Vector2(0, 60)
+texture = ExtResource("2_0j28y")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/leg_b_up"]
+position = Vector2(0, 60)
+polygon = PackedVector2Array(-37, -51.5, 5, -51.5, 5, -36.5, 16, -36.5, 16, -27.5, 56, -27.5, 56, -0.5, 48, -0.5, 48, 28.5, 49, 28.5, 49, 31.5, 48, 31.5, 48, 32.5, 42, 32.5, 42, 66.5, 35, 66.5, 35, 67.5, 36, 67.5, 36, 71.5, 35, 71.5, 35, 86.5, -51, 86.5, -51, 59.5, -57, 59.5, -57, 54.5, -63, 54.5, -63, 38.5, -57, 38.5, -57, 19.5, -63, 19.5, -63, 4.5, -57, 4.5, -57, -9.5, -63, -9.5, -63, -10.5, -64, -10.5, -64, -58.5, -37, -58.5)
+
+[node name="leg_b_low" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso/leg_b_up"]
+position = Vector2(10, 170)
+rest = Transform2D(1, 0, 0, 1, 10, 170)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/leg_b_up/leg_b_low"]
+z_index = 2
+position = Vector2(0, 100)
+texture = ExtResource("3_8ijcf")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/leg_b_up/leg_b_low"]
+position = Vector2(0, 100)
+polygon = PackedVector2Array(0, -130.5, 1, -130.5, 1, -129.5, 3, -129.5, 3, -128.5, 5, -128.5, 5, -127.5, 7, -127.5, 7, -126.5, 8, -126.5, 8, -125.5, 9, -125.5, 9, -124.5, 11, -124.5, 11, -123.5, 12, -123.5, 12, -122.5, 14, -122.5, 14, -121.5, 15, -121.5, 15, -120.5, 17, -120.5, 17, -119.5, 18, -119.5, 18, -118.5, 19, -118.5, 19, -117.5, 20, -117.5, 20, -116.5, 21, -116.5, 21, -115.5, 22, -115.5, 22, -114.5, 23, -114.5, 23, -113.5, 24, -113.5, 24, -112.5, 25, -112.5, 25, -111.5, 26, -111.5, 26, -109.5, 27, -109.5, 27, -106.5, 28, -106.5, 28, -104.5, 29, -104.5, 29, -103.5, 30, -103.5, 30, -99.5, 29, -99.5, 29, -98.5, 28, -98.5, 28, -97.5, 29, -97.5, 29, -91.5, 28, -91.5, 28, -90.5, 27, -90.5, 27, -85.5, 26, -85.5, 26, -83.5, 25, -83.5, 25, -80.5, 24, -80.5, 24, -79.5, 23, -79.5, 23, -78.5, 22, -78.5, 22, -77.5, 21, -77.5, 21, -73.5, 27, -73.5, 27, -40.5, 20, -40.5, 20, -26.5, 14, -26.5, 14, -19.5, 13, -19.5, 13, -18.5, 7, -18.5, 7, -6.5, 12, -6.5, 12, 14.5, 11, 14.5, 11, 39.5, 10, 39.5, 10, 71.5, 16, 71.5, 16, 77.5, 25, 77.5, 25, 83.5, 30, 83.5, 30, 90.5, 35, 90.5, 35, 77.5, 38, 77.5, 38, 76.5, 39, 76.5, 39, 77.5, 43, 77.5, 43, 90.5, 54, 90.5, 54, 83.5, 63, 83.5, 63, 95.5, 64, 95.5, 64, 96.5, 68, 96.5, 68, 103.5, 73, 103.5, 73, 106.5, 74, 106.5, 74, 111.5, 78, 111.5, 78, 126.5, 68, 126.5, 68, 128.5, 67, 128.5, 67, 131.5, 0, 131.5, 0, 130.5, -1, 130.5, -1, 125.5, -10, 125.5, -10, 130.5, -11, 130.5, -11, 131.5, -33, 131.5, -33, 125.5, -41, 125.5, -41, 130.5, -42, 130.5, -42, 131.5, -65, 131.5, -65, 110.5, -60, 110.5, -60, 78.5, -55, 78.5, -55, 64.5, -56, 64.5, -56, 63.5, -59, 63.5, -59, 54.5, -65, 54.5, -65, 36.5, -59, 36.5, -59, 22.5, -67, 22.5, -67, -10.5, -72, -10.5, -72, -15.5, -71, -15.5, -71, -16.5, -72, -16.5, -72, -18.5, -77, -18.5, -77, -19.5, -78, -19.5, -78, -39.5, -77, -39.5, -77, -40.5, -71, -40.5, -71, -54.5, -70, -54.5, -70, -53.5, -69, -53.5, -69, -54.5, -65, -54.5, -65, -80.5, -59, -80.5, -59, -102.5, -58, -102.5, -58, -106.5, -57, -106.5, -57, -112.5, -56, -112.5, -56, -115.5, -55, -115.5, -55, -116.5, -54, -116.5, -54, -118.5, -53, -118.5, -53, -120.5, -52, -120.5, -52, -121.5, -51, -121.5, -51, -122.5, -50, -122.5, -50, -123.5, -49, -123.5, -49, -124.5, -48, -124.5, -48, -125.5, -47, -125.5, -47, -126.5, -46, -126.5, -46, -127.5, -44, -127.5, -44, -129.5, -43, -129.5, -43, -130.5, -36, -130.5, -36, -131.5, 0, -131.5)
+
+[node name="head" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso"]
+position = Vector2(-8, -219)
+rest = Transform2D(1, 0, 0, 1, -8, -219)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/head"]
+visible = false
+z_index = 1
+position = Vector2(0, -50)
+texture = ExtResource("4_5on67")
+
+[node name="Sprite2D2" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/head"]
+z_index = 1
+position = Vector2(0, -53.3333)
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("6_3nu5d")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/head"]
+position = Vector2(0, -50)
+polygon = PackedVector2Array(67, -57, 76, -57, 76, -50, 86, -50, 86, -36, 80, -36, 80, -30, 79, -30, 79, -15, 80, -15, 80, -12, 79, -12, 79, -10, 84, -10, 84, -9, 85, -9, 85, 4, 84, 4, 84, 5, 85, 5, 85, 6, 78, 6, 78, 11, 80, 11, 80, 12, 84, 12, 84, 16, 83, 16, 83, 24, 84, 24, 84, 26, 75, 26, 75, 53, 70, 53, 70, 54, 69, 54, 69, 60, 51, 60, 51, 63, 49, 63, 49, 62, 43, 62, 43, 61, 40, 61, 40, 60, 36, 60, 36, 59, 33, 59, 33, 58, 31, 58, 31, 57, 29, 57, 29, 56, 27, 56, 27, 55, 24, 55, 24, 54, 23, 54, 23, 53, 21, 53, 21, 52, 20, 52, 20, 50, 18, 50, 18, 49, 17, 49, 17, 48, 16, 48, 16, 47, 15, 47, 15, 46, 13, 46, 13, 45, 12, 45, 12, 44, 10, 44, 10, 43, 8, 43, 8, 42, 6, 42, 6, 41, 4, 41, 4, 40, -20, 40, -20, 39, -14, 39, -14, 19, -20, 19, -20, 18, -21, 18, -21, 16, -20, 16, -20, -5, -21, -5, -21, -8, -26, -8, -26, -9, -28, -9, -28, 6, -31, 6, -31, 5, -34, 5, -34, 12, -40, 12, -40, 13, -41, 13, -41, 18, -60, 18, -60, 12, -67, 12, -67, 18, -74, 18, -74, 25, -75, 25, -75, 26, -86, 26, -86, 12, -80, 12, -80, 11, -81, 11, -81, 8, -80, 8, -80, 7, -81, 7, -81, 6, -80, 6, -80, 5, -78, 5, -78, 6, -74, 6, -74, -1, -73, -1, -73, -2, -55, -2, -55, -1, -49, -1, -49, -2, -47, -2, -47, -1, -48, -1, -48, 3, -47, 3, -47, 4, -48, 4, -48, 5, -47, 5, -47, 6, -45, 6, -45, 5, -42, 5, -42, 6, -41, 6, -41, -1, -40, -1, -40, -8, -41, -8, -41, -9, -40, -9, -40, -15, -34, -15, -34, -16, -33, -16, -33, -15, -28, -15, -28, -23, -38, -23, -38, -22, -41, -22, -41, -16, -46, -16, -46, -15, -48, -15, -48, -9, -67, -9, -67, -15, -68, -15, -68, -16, -74, -16, -74, -22, -86, -22, -86, -36, -74, -36, -74, -29, -67, -29, -67, -22, -53, -22, -53, -24, -54, -24, -54, -29, -47, -29, -47, -30, -48, -30, -48, -32, -47, -32, -47, -36, -28, -36, -28, -29, -21, -29, -21, -43, -14, -43, -14, -50, -8, -50, -8, -52, -7, -52, -7, -57, 2, -57, 2, -63, 67, -63)
+
+[node name="shoulder_f" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso"]
+position = Vector2(-20, -150)
+rotation = 0.173528
+rest = Transform2D(0.0511286, 0.998692, -0.998692, 0.0511286, -20, -150)
+editor_settings/show_bone_gizmo = false
+
+[node name="arm_f_up" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_f"]
+position = Vector2(0, -9)
+rest = Transform2D(1, 0, 0, 1, 0, -9)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_f/arm_f_up"]
+z_index = 3
+position = Vector2(30, 0)
+texture = ExtResource("5_uoj3t")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_f/arm_f_up"]
+position = Vector2(30, -4.76837e-07)
+polygon = PackedVector2Array(38.5, -34, 43.5, -34, 43.5, -33, 48.5, -33, 48.5, -34, 49.5, -34, 49.5, -33, 53.5, -33, 53.5, -28, 58.5, -28, 58.5, -26, 59.5, -26, 59.5, -24, 60.5, -24, 60.5, -18, 61.5, -18, 61.5, -13, 62.5, -13, 62.5, -8, 63.5, -8, 63.5, 26, 59.5, 26, 59.5, 32, 38.5, 32, 38.5, 38, -29.5, 38, -29.5, 33, -8.5, 33, -8.5, 19, -23.5, 19, -23.5, 2, -13.5, 2, -13.5, -9, -9.5, -9, -9.5, -15, -2.5, -15, -2.5, -33, -29.5, -33, -29.5, -38, 38.5, -38)
+
+[node name="arm_f_low" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_f/arm_f_up"]
+position = Vector2(80, 0)
+rest = Transform2D(1, 0, 0, 1, 80, 0)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_f/arm_f_up/arm_f_low"]
+z_index = 5
+position = Vector2(60, 0)
+texture = ExtResource("6_et6oo")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_f/arm_f_up/arm_f_low"]
+position = Vector2(60, 0)
+polygon = PackedVector2Array(70, -39, 80, -39, 80, -33, 86, -33, 86, 13, 80, 13, 80, 19, 66, 19, 66, 15, 32, 15, 32, 23, 25, 23, 25, 29, 6, 29, 6, 35, -10, 35, -10, 41, -24, 41, -24, 44, -23, 44, -23, 46, -24, 46, -24, 47, -43, 47, -43, 46, -44, 46, -44, 41, -78, 41, -78, 42, -79, 42, -79, 40, -80, 40, -80, 37, -81, 37, -81, 35, -82, 35, -82, 32, -83, 32, -83, 29, -84, 29, -84, 26, -85, 26, -85, 24, -86, 24, -86, 4, -85, 4, -85, 2, -84, 2, -84, 0, -83, 0, -83, -2, -82, -2, -82, -4, -81, -4, -81, -7, -80, -7, -80, -9, -79, -9, -79, -11, -78, -11, -78, -12, -77, -12, -77, -13, -63, -13, -63, -18, -44, -18, -44, -27, -43, -27, -43, -28, 4, -28, 4, -32, 5, -32, 5, -33, 18, -33, 18, -32, 19, -32, 19, -27, 24, -27, 24, -33, 25, -33, 25, -34, 31, -34, 31, -40, 38, -40, 38, -41, 37, -41, 37, -46, 38, -46, 38, -47, 70, -47)
+
+[node name="shoulder_b" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso"]
+position = Vector2(-20, -150)
+rotation = 1.5042
+rest = Transform2D(0.0665519, 0.997783, -0.997783, 0.0665519, -20, -150)
+editor_settings/show_bone_gizmo = false
+
+[node name="arm_b_up" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_b"]
+position = Vector2(0, -9)
+rotation = -1.40417
+scale = Vector2(1, 1)
+rest = Transform2D(1, 0.000834401, -0.000834401, 1, 0, -9)
+editor_settings/show_bone_gizmo = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_b/arm_b_up"]
+position = Vector2(30, -4.76837e-07)
+polygon = PackedVector2Array(38.5, -34, 43.5, -34, 43.5, -33, 48.5, -33, 48.5, -34, 49.5, -34, 49.5, -33, 53.5, -33, 53.5, -28, 58.5, -28, 58.5, -26, 59.5, -26, 59.5, -24, 60.5, -24, 60.5, -18, 61.5, -18, 61.5, -13, 62.5, -13, 62.5, -8, 63.5, -8, 63.5, 26, 59.5, 26, 59.5, 32, 38.5, 32, 38.5, 38, -29.5, 38, -29.5, 33, -8.5, 33, -8.5, 19, -23.5, 19, -23.5, 2, -13.5, 2, -13.5, -9, -9.5, -9, -9.5, -15, -2.5, -15, -2.5, -33, -29.5, -33, -29.5, -38, 38.5, -38)
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_b/arm_b_up"]
+z_index = -3
+position = Vector2(30, 0)
+texture = ExtResource("5_uoj3t")
+
+[node name="arm_b_low" type="Bone2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_b/arm_b_up"]
+position = Vector2(80, 0)
+rest = Transform2D(1, 0, 0, 1, 80, 0)
+editor_settings/show_bone_gizmo = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_b/arm_b_up/arm_b_low"]
+z_index = -3
+position = Vector2(60, 0)
+texture = ExtResource("6_et6oo")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/shoulder_b/arm_b_up/arm_b_low"]
+position = Vector2(60, 0)
+polygon = PackedVector2Array(70, -39, 80, -39, 80, -33, 86, -33, 86, 13, 80, 13, 80, 19, 66, 19, 66, 15, 32, 15, 32, 23, 25, 23, 25, 29, 6, 29, 6, 35, -10, 35, -10, 41, -24, 41, -24, 44, -23, 44, -23, 46, -24, 46, -24, 47, -43, 47, -43, 46, -44, 46, -44, 41, -78, 41, -78, 42, -79, 42, -79, 40, -80, 40, -80, 37, -81, 37, -81, 35, -82, 35, -82, 32, -83, 32, -83, 29, -84, 29, -84, 26, -85, 26, -85, 24, -86, 24, -86, 4, -85, 4, -85, 2, -84, 2, -84, 0, -83, 0, -83, -2, -82, -2, -82, -4, -81, -4, -81, -7, -80, -7, -80, -9, -79, -9, -79, -11, -78, -11, -78, -12, -77, -12, -77, -13, -63, -13, -63, -18, -44, -18, -44, -27, -43, -27, -43, -28, 4, -28, 4, -32, 5, -32, 5, -33, 18, -33, 18, -32, 19, -32, 19, -27, 24, -27, 24, -33, 25, -33, 25, -34, 31, -34, 31, -40, 38, -40, 38, -41, 37, -41, 37, -46, 38, -46, 38, -47, 70, -47)
+
+[node name="Area2D" type="Area2D" parent="MainScaleNode/Skeleton2D/torso"]
+visible = false
+monitoring = false
+monitorable = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MainScaleNode/Skeleton2D/torso/Area2D"]
+position = Vector2(0, -50)
+polygon = PackedVector2Array(34, -151, 35, -151, 35, -143, 43, -143, 43, -140, 50, -140, 50, -127, 56, -127, 56, -126, 57, -126, 57, -120, 63, -120, 63, -113, 67, -113, 67, -114, 69, -114, 69, -107, 75, -107, 75, -52, 70, -52, 70, -51, 69, -51, 69, -52, 68, -52, 68, -51, 67, -51, 67, -45, 73, -45, 73, -10, 65, -10, 65, -4, 64, -4, 64, -3, 58, -3, 58, 57, 65, 57, 65, 86, 58, 86, 58, 87, 57, 87, 57, 88, 58, 88, 58, 89, 57, 89, 57, 146, 58, 146, 58, 149, 59, 149, 59, 159, 58, 159, 58, 163, 57, 163, 57, 166, 56, 166, 56, 167, 55, 167, 55, 169, 54, 169, 54, 171, 53, 171, 53, 172, 52, 172, 52, 174, 51, 174, 51, 175, 50, 175, 50, 176, 48, 176, 48, 177, 47, 177, 47, 178, 46, 178, 46, 179, 45, 179, 45, 180, 43, 180, 43, 181, 42, 181, 42, 182, 41, 182, 41, 183, 40, 183, 40, 184, 38, 184, 38, 185, 37, 185, 37, 186, 36, 186, 36, 187, 34, 187, 34, 188, 31, 188, 31, 189, 30, 189, 30, 190, 28, 190, 28, 191, 25, 191, 25, 192, 22, 192, 22, 193, 19, 193, 19, 194, 16, 194, 16, 195, -24, 195, -24, 194, -27, 194, -27, 193, -30, 193, -30, 192, -31, 192, -31, 191, -33, 191, -33, 190, -35, 190, -35, 189, -37, 189, -37, 188, -39, 188, -39, 187, -40, 187, -40, 186, -41, 186, -41, 185, -42, 185, -42, 184, -43, 184, -43, 183, -44, 183, -44, 182, -45, 182, -45, 181, -46, 181, -46, 180, -47, 180, -47, 179, -48, 179, -48, 178, -49, 178, -49, 177, -50, 177, -50, 176, -52, 176, -52, 175, -53, 175, -53, 173, -54, 173, -54, 172, -55, 172, -55, 171, -56, 171, -56, 170, -57, 170, -57, 169, -58, 169, -58, 168, -59, 168, -59, 166, -60, 166, -60, 165, -61, 165, -61, 161, -62, 161, -62, 157, -61, 157, -61, 151, -62, 151, -62, 146, -63, 146, -63, 78, -56, 78, -56, 73, -62, 73, -62, 43, -56, 43, -56, 37, -49, 37, -49, -3, -55, -3, -55, -4, -56, -4, -56, -10, -62, -10, -62, -31, -68, -31, -68, -45, -75, -45, -75, -127, -69, -127, -69, -128, -68, -128, -68, -129, -69, -129, -69, -131, -68, -131, -68, -142, -62, -142, -62, -148, -56, -148, -56, -154, -55, -154, -55, -155, -54, -155, -54, -154, -49, -154, -49, -161, -35, -161, -35, -167, -34, -167, -34, -168, -31, -168, -31, -181, -17, -181, -17, -188, -8, -188, -8, -195, 34, -195)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 22)
+shape = SubResource("RectangleShape2D_q7iw3")
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]

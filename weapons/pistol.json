@@ -1,0 +1,24 @@
+{
+    "name": "Pistola",
+    "weapon_sprite": "res://sprites/weapons/Pistola.png",
+    "weapon_offset": [160, -30],
+    "bullet_sprite": "res://sprites/bullets/yellow_bullet.png",
+    "bullet_size": [8, 8],
+    "bullet_offset": [280, -60],
+    "y_flip_compensation": 290.0,
+    "fire_rate": 0.5,
+    "bullet_speed": 800.0,
+    "spread": 0.0,
+    "burst_count": 1,
+    "bullet_type": "9mm",
+    "bullet_script": "res://scripts/Bullet.gd",
+    "initial_ammo": 50,
+	"arm_pose": {
+    "f_up_offset": 0,      
+    "f_low_offset": 0,    
+    "b_up_offset": 0,      
+    "b_low_offset": 0,    
+    "hand_pos": [0, -10],      
+    "head_rotation_mult": 0
+}
+}

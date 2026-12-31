@@ -1,0 +1,12 @@
+{
+    "name": "BFG 9000",
+    "fire_rate": 2.0,
+    "bullet_speed": 300.0,
+    "spread": 0.1,
+    "burst_count": 40,
+    "ammo_per_shot": 40,
+    "color": "00FF00",
+    "bullet_type": "cells",
+    "bullet_script": "res://scripts/Bullet.gd",
+    "initial_ammo": 40
+}

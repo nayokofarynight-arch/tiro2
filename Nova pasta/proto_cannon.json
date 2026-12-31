@@ -1,0 +1,13 @@
+{
+    "name": "PROTO CANNON",
+    "fire_mode": "charge",
+    "can_charge": true,
+    "fire_rate": 0.4,
+    "bullet_speed": 800.0,
+    "spread": 0.0,
+    "color": "00AAFF",
+    "bullet_type": "energy",
+    "bullet_script": "res://scripts/Bullet.gd",
+    "charge_bullet_script": "res://scripts/Bullet.gd",
+    "initial_ammo": 50
+}

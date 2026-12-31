@@ -1,0 +1,20 @@
+{
+    "name": "CHAINGUN",
+	"weapon_sprite": "res://sprites/weapons/CHAINGUN.png",
+    "weapon_offset": [254, -37],
+    "bullet_sprite": "res://sprites/bullets/yellow_bullet.png",
+	"fire_mode": "stream",
+    "bullet_size": [8, 8],
+	"bullet_offset": [530, -60],
+	"y_flip_compensation": 290.0,
+    "fire_mode": "stream",
+    "has_knockback": true,
+    "knockback_force": 60.0,
+    "fire_rate": 0.05,
+    "bullet_speed": 1200.0,
+    "spread": 0.1,
+    "color": "AAAAAA",
+    "bullet_type": "heavy",
+    "bullet_script": "res://scripts/Bullet.gd",
+    "initial_ammo": 200
+}

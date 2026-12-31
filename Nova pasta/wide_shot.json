@@ -1,0 +1,13 @@
+{
+    "name": "WIDE SHOT",
+    "fire_mode": "semi",
+    "can_charge": false,
+    "fire_rate": 0.5,
+    "bullet_speed": 500.0,
+    "spread": 0.0,
+    "burst_count": 1,
+    "color": "AA00FF",
+    "bullet_type": "gravity",
+    "bullet_script": "res://scripts/WideBullet.gd",
+    "initial_ammo": 30
+}

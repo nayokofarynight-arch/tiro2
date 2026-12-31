@@ -1,0 +1,11 @@
+{
+    "name": "FLAMER",
+    "fire_rate": 0.03,
+    "bullet_speed": 400.0,
+    "spread": 0.3,
+    "burst_count": 2,
+    "color": "FF4400",
+    "bullet_type": "gas",
+    "bullet_script": "res://scripts/FlameBullet.gd",
+    "initial_ammo": 500
+}

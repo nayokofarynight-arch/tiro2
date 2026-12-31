@@ -1,0 +1,26 @@
+{
+    "name": "MachineGun",
+    "weapon_sprite": "res://sprites/weapons/arma2.png",
+    "weapon_offset": [260, -30],
+    "bullet_sprite": "res://sprites/bullets/yellow_bullet.png",
+    "bullet_size": [8, 8],
+    "bullet_offset": [530, -60],
+    "y_flip_compensation": 290.0,
+    "fire_rate": 0.08,
+    "bullet_speed": 1000.0,
+    "spread": 0.1,
+    "burst_count": 1,
+    "bullet_type": "9mm",
+    "bullet_script": "res://scripts/Bullet.gd",
+    "initial_ammo": 80,
+    "fire_mode": "stream",
+    "color": "00FF00",
+    "arm_pose": {
+        "f_up_offset": 0,      
+        "f_low_offset": 0,    
+        "b_up_offset": 0,      
+        "b_low_offset": 0,    
+        "hand_pos": [0, -10],      
+        "head_rotation_mult": 0
+    }
+}

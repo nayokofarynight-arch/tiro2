@@ -1,0 +1,12 @@
+{
+    "name": "PLASMA RIFLE",
+    "fire_rate": 0.06,
+    "bullet_speed": 1400.0,
+    "spread": 0.02,
+    "burst_count": 1,
+    "ammo_per_shot": 1,
+    "color": "00FFFF",
+    "bullet_type": "cells",
+    "bullet_script": "res://scripts/Bullet.gd",
+    "initial_ammo": 100
+}

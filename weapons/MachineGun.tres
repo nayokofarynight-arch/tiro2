@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=7 format=3 uid="uid://ch03hqenrshvs"]
+
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="1_tr4dt"]
+[ext_resource type="Script" path="res://scripts/arm_pose_data.gd" id="1_wn2t4"]
+[ext_resource type="Texture2D" uid="uid://ddsov6frjy0wp" path="res://sprites/weapons/MachineGun.png" id="2_86adt"]
+[ext_resource type="Script" path="res://scripts/Bullet.gd" id="2_stroj"]
+[ext_resource type="Texture2D" uid="uid://blai1fo7mruak" path="res://sprites/bullets/yellow_bullet.png" id="3_406un"]
+
+[sub_resource type="Resource" id="Resource_6dapg"]
+script = ExtResource("1_wn2t4")
+f_up_offset = 1.6
+f_low_offset = -1.7
+b_up_offset = 1.0
+b_low_offset = -1.0
+hand_pos = Vector2(0, -10)
+head_rotation_mult = 0.0
+
+[resource]
+script = ExtResource("1_tr4dt")
+name = "Pistola"
+weapon_sprite = ExtResource("2_86adt")
+weapon_offset = Vector2(180, -30)
+bullet_sprite = ExtResource("3_406un")
+bullet_size = Vector2(8, 8)
+bullet_offset = Vector2(330, -50)
+sprite_scale = 1.0
+y_flip_compensation = 1.0
+color = "00FF00"
+bullet_type = "9mm"
+bullet_script = ExtResource("2_stroj")
+bullet_speed = 1000.0
+fire_rate = 0.5
+fire_mode = "stream"
+burst_count = 1
+charge_burst = 1
+can_charge = false
+spread = 0.0
+pick_up_ammo = 80
+dual_wield = false
+initial_weapon = false
+arm_pose = SubResource("Resource_6dapg")
